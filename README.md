@@ -2,11 +2,19 @@
 
 <div align="center">
 
-# Azur Promilia Graphics Toolbox
+# Azur Promilia Graphics Toolbox v1.5.3
 
 **Enable DLSS5 image enhancement, frame generation, and blur removal for Azur Promilia with one click. Install without tedious manual file replacement.**
 
 Azur Promilia edition · DLSS5 · Intel XeSS · OptiScaler · 简体中文 / English
+
+Version 1.5.3 adds Mod management and a Workshop page, improves OptiScaler defaults on NVIDIA GPUs, and supports the Japanese launcher. This repository's unpacked build includes the RTX 50 resource pack. RTX 20–40 users should choose the matching 1.5.3 distribution.
+
+## What's New in 1.5.3
+
+- Manage, enable, disable, and import local Mods, and browse Workshop items.
+- OptiScaler defaults to DLSS upscaling on NVIDIA GPUs to reduce stutter when switching game menus.
+- Added automatic detection and manual selection for the Japanese launcher.
 
 </div>
 
