@@ -188,7 +188,7 @@ index 7a9c8e5..129d13c 100644
  
      void CheckUpscalerFiles();
 diff --git a/a/OptiScaler/OptiScaler.vcxproj b/b/OptiScaler/OptiScaler.vcxproj
-index 98cf7c2..40f80de 100644
+index 98cf7c2..ddc018b 100644
 --- a/a/OptiScaler/OptiScaler.vcxproj
 +++ b/b/OptiScaler/OptiScaler.vcxproj
 @@ -1,972 +1,983 @@
@@ -1435,7 +1435,7 @@ index 98cf7c2..40f80de 100644
 +copy NUL "$(SolutionDir)x64\Release\a\!! EXTRACT ALL FILES TO GAME FOLDER !!" /Y</Command>
 +    </PostBuildEvent>
 +    <PreBuildEvent>
-+      <Command>powershell -NoProfile -Command "Start-Sleep -Milliseconds 1500; $date = Get-Date -Format 'yyyyMMdd_HHmmss'; $commit = '8802b2b4-azur8'; if (-not $commit) { $commit = 'unknown' }; Set-Content -Path '$(ProjectDir)resource_build_date.h' -Value ('#define VER_BUILD_DATE \"' + $date + '\"') -Force; Set-Content -Path '$(ProjectDir)resource_build_commit.h' -Value ('#define VER_BUILD_COMMIT \"' + $commit + '\"') -Force;"</Command>
++      <Command>powershell -NoProfile -Command "Start-Sleep -Milliseconds 1500; $date = Get-Date -Format 'yyyyMMdd_HHmmss'; $commit = '8802b2b4-azur9'; if (-not $commit) { $commit = 'unknown' }; Set-Content -Path '$(ProjectDir)resource_build_date.h' -Value ('#define VER_BUILD_DATE \"' + $date + '\"') -Force; Set-Content -Path '$(ProjectDir)resource_build_commit.h' -Value ('#define VER_BUILD_COMMIT \"' + $commit + '\"') -Force;"</Command>
 +    </PreBuildEvent>
 +  </ItemDefinitionGroup>
 +  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseDebug|x64'">
@@ -1467,7 +1467,7 @@ index 98cf7c2..40f80de 100644
 +      <Command>powershell -Command "$timestamp = Get-Date -Format 'yyyyMMdd_HHmmss'; $fileName = '$(OutDir)OptiScaler_' + $timestamp + '.7z'; $backupFileName = '$(OutDir)OptiScaler_' + $timestamp + '_Backup.7z'; &amp; '7z.exe' a -t7z $fileName '$(TargetPath)'; &amp; '7z.exe' a -t7z $backupFileName '$(OutDir)$(TargetName).*'"</Command>
 +    </PostBuildEvent>
 +    <PreBuildEvent>
-+      <Command>powershell -NoProfile -Command "Start-Sleep -Milliseconds 1500; $date = Get-Date -Format 'yyyyMMdd_HHmmss'; $commit = '8802b2b4-azur8'; if (-not $commit) { $commit = 'unknown' }; Set-Content -Path '$(ProjectDir)resource_build_date.h' -Value ('#define VER_BUILD_DATE \"' + $date + '\"') -Force; Set-Content -Path '$(ProjectDir)resource_build_commit.h' -Value ('#define VER_BUILD_COMMIT \"' + $commit + '\"') -Force;"</Command>
++      <Command>powershell -NoProfile -Command "Start-Sleep -Milliseconds 1500; $date = Get-Date -Format 'yyyyMMdd_HHmmss'; $commit = '8802b2b4-azur9'; if (-not $commit) { $commit = 'unknown' }; Set-Content -Path '$(ProjectDir)resource_build_date.h' -Value ('#define VER_BUILD_DATE \"' + $date + '\"') -Force; Set-Content -Path '$(ProjectDir)resource_build_commit.h' -Value ('#define VER_BUILD_COMMIT \"' + $commit + '\"') -Force;"</Command>
 +    </PreBuildEvent>
 +  </ItemDefinitionGroup>
 +  <PropertyGroup>
@@ -3302,22 +3302,27 @@ index c53004e..79857b4 100644
      DetourUpdateThread(GetCurrentThread());
  
 diff --git a/a/OptiScaler/hooks/DxgiFactory_Hooks.cpp b/b/OptiScaler/hooks/DxgiFactory_Hooks.cpp
-index 1314dc7..2cc98f1 100644
+index 1314dc7..ed829bc 100644
 --- a/a/OptiScaler/hooks/DxgiFactory_Hooks.cpp
 +++ b/b/OptiScaler/hooks/DxgiFactory_Hooks.cpp
 @@ -1,4 +1,5 @@
--#include "pch.h"
-+#include "pch.h"
+ #include "pch.h"
 +#include <framegen/xefg/compat_factory.h>
  #include "DxgiFactory_Hooks.h"
  #include "DxgiSwapchainSizing.h"
  
-@@ -407,7 +408,14 @@ void DxgiFactoryHooks::HookToDLSSGFactory(IDXGIFactory* pFactory)
+@@ -18,6 +19,7 @@
+ #include <d3d11.h>
+ #include <magic_enum.hpp>
+ #include <detours/detours.h>
++#include <hooks/Dxgi_HookBypass.h>
  
+ // #define DETAILED_SC_LOGS
+ 
+@@ -408,6 +410,13 @@ void DxgiFactoryHooks::HookToDLSSGFactory(IDXGIFactory* pFactory)
  HRESULT DxgiFactoryHooks::CreateSwapChain(IDXGIFactory* realFactory, IUnknown* pDevice, DXGI_SWAP_CHAIN_DESC* pDesc,
                                            IDXGISwapChain** ppSwapChain)
--{
-+{
+ {
 +    // XeFG owns this internal swap chain; do not publish it as the game swap chain.
 +    if (modulus::graphics::creatingXeFGSwapChain)
 +    {
@@ -3328,12 +3333,19 @@ index 1314dc7..2cc98f1 100644
      *ppSwapChain = nullptr;
  
      if (State::Instance().vulkanCreatingSC)
-@@ -777,7 +785,14 @@ HRESULT DxgiFactoryHooks::CreateSwapChainForHwnd(IDXGIFactory2* realFactory, IUn
-                                                  const DXGI_SWAP_CHAIN_DESC1* pDesc,
+@@ -600,7 +609,7 @@ HRESULT DxgiFactoryHooks::CreateSwapChain(IDXGIFactory* realFactory, IUnknown* p
+                     HRESULT realScResult = E_FAIL;
+                     {
+                         ScopedSkipParentWrapping skipParentWrapping {};
+-                        realScResult = o_CreateSwapChain(realFactory, pDevice, &realDesc, &realDx11SwapChain);
++                        realScResult = DxgiHookBypass::CreateHiddenSwapChain(realFactory, pDevice, &realDesc, &realDx11SwapChain, (void*) o_CreateSwapChain);
+                     }
+ 
+                     DXGI_SWAP_CHAIN_DESC fgDesc = localDesc;
+@@ -778,6 +787,13 @@ HRESULT DxgiFactoryHooks::CreateSwapChainForHwnd(IDXGIFactory2* realFactory, IUn
                                                   const DXGI_SWAP_CHAIN_FULLSCREEN_DESC* pFullscreenDesc,
                                                   IDXGIOutput* pRestrictToOutput, IDXGISwapChain1** ppSwapChain)
--{
-+{
+ {
 +    // XeFG owns this internal swap chain; do not publish it as the game swap chain.
 +    if (modulus::graphics::creatingXeFGSwapChain)
 +    {
@@ -3344,8 +3356,20 @@ index 1314dc7..2cc98f1 100644
      *ppSwapChain = nullptr;
  
      static bool firstCall = static_cast<bool>(State::Instance().gameQuirks & GameQuirk::NoFSRFGFirstSwapchain);
+@@ -1000,8 +1016,9 @@ HRESULT DxgiFactoryHooks::CreateSwapChainForHwnd(IDXGIFactory2* realFactory, IUn
+                     HRESULT realScResult = E_FAIL;
+                     {
+                         ScopedSkipParentWrapping skipParentWrapping {};
+-                        realScResult = o_CreateSwapChainForHwnd(realFactory, pDevice, hiddenHwnd, &realDesc, nullptr,
+-                                                                pRestrictToOutput, &realDx11SwapChain1);
++                        realScResult = DxgiHookBypass::CreateHiddenSwapChainForHwnd(
++                            realFactory, pDevice, hiddenHwnd, &realDesc, nullptr, pRestrictToOutput, &realDx11SwapChain1,
++                            (void*) o_CreateSwapChainForHwnd);
+                     }
+ 
+                     DXGI_SWAP_CHAIN_DESC1 fgDesc = localDesc;
 diff --git a/a/OptiScaler/hooks/DxgiFactory_WrappedCalls.cpp b/b/OptiScaler/hooks/DxgiFactory_WrappedCalls.cpp
-index 4aac366..c66a723 100644
+index 4aac366..3ace9eb 100644
 --- a/a/OptiScaler/hooks/DxgiFactory_WrappedCalls.cpp
 +++ b/b/OptiScaler/hooks/DxgiFactory_WrappedCalls.cpp
 @@ -4,6 +4,7 @@
@@ -3388,7 +3412,7 @@ index 4aac366..c66a723 100644
                      {
                          ScopedSkipParentWrapping skipParentWrapping {};
 -                        realScResult = realFactory->CreateSwapChain(pDevice, &realDesc, &realDx11SwapChain);
-+                        realScResult = DxgiHookBypass::CreateSwapChain(realFactory, pDevice, &realDesc, &realDx11SwapChain);
++                        realScResult = DxgiHookBypass::CreateHiddenSwapChain(realFactory, pDevice, &realDesc, &realDx11SwapChain, nullptr);
                      }
  
                      DXGI_SWAP_CHAIN_DESC fgDesc = localDesc;
@@ -3437,16 +3461,19 @@ index 4aac366..c66a723 100644
                                                           ppSwapChain);
          }
  
-@@ -647,7 +648,7 @@ HRESULT DxgiFactoryWrappedCalls::CreateSwapChainForHwnd(IDXGIFactory2* realFacto
+@@ -647,8 +648,9 @@ HRESULT DxgiFactoryWrappedCalls::CreateSwapChainForHwnd(IDXGIFactory2* realFacto
                      HRESULT realScResult = E_FAIL;
                      {
                          ScopedSkipParentWrapping skipParentWrapping {};
 -                        realScResult = realFactory->CreateSwapChainForHwnd(pDevice, hiddenHwnd, &realDesc, nullptr,
-+                        realScResult = DxgiHookBypass::CreateSwapChainForHwnd(realFactory, pDevice, hiddenHwnd, &realDesc, nullptr,
-                                                                            pRestrictToOutput, &realDx11SwapChain1);
+-                                                                           pRestrictToOutput, &realDx11SwapChain1);
++                        realScResult = DxgiHookBypass::CreateHiddenSwapChainForHwnd(
++                            realFactory, pDevice, hiddenHwnd, &realDesc, nullptr, pRestrictToOutput, &realDx11SwapChain1,
++                            nullptr);
                      }
  
-@@ -676,7 +677,7 @@ HRESULT DxgiFactoryWrappedCalls::CreateSwapChainForHwnd(IDXGIFactory2* realFacto
+                     DXGI_SWAP_CHAIN_DESC1 fgDesc = localDesc;
+@@ -676,7 +678,7 @@ HRESULT DxgiFactoryWrappedCalls::CreateSwapChainForHwnd(IDXGIFactory2* realFacto
                                       (UINT) fgScResult);
  
                              ScopedSkipParentWrapping skipParentWrapping {};
@@ -3455,7 +3482,7 @@ index 4aac366..c66a723 100644
                                  dx12Queue, hWnd, &fgDesc, pFullscreenDesc != nullptr ? &localFullscreenDesc : nullptr,
                                  pRestrictToOutput, &fgSwapChain1);
                          }
-@@ -752,7 +753,7 @@ HRESULT DxgiFactoryWrappedCalls::CreateSwapChainForHwnd(IDXGIFactory2* realFacto
+@@ -752,7 +754,7 @@ HRESULT DxgiFactoryWrappedCalls::CreateSwapChainForHwnd(IDXGIFactory2* realFacto
  
          {
              ScopedSkipParentWrapping skipParentWrapping {};
@@ -3464,7 +3491,7 @@ index 4aac366..c66a723 100644
                                                           pFullscreenDesc != nullptr ? &localFullscreenDesc : nullptr,
                                                           pRestrictToOutput, ppSwapChain);
          }
-@@ -838,21 +839,21 @@ HRESULT DxgiFactoryWrappedCalls::CreateSwapChainForCoreWindow(IDXGIFactory2* rea
+@@ -838,21 +840,21 @@ HRESULT DxgiFactoryWrappedCalls::CreateSwapChainForCoreWindow(IDXGIFactory2* rea
                        pDesc->Height, (UINT) pDesc->Format, pDesc->Flags, pDesc->BufferCount, _skipFGSwapChainCreation);
  
          ScopedSkipDxgiLoadChecks skipDxgiLoadChecks {};
@@ -3489,7 +3516,7 @@ index 4aac366..c66a723 100644
      }
  
      LOG_DEBUG("Width: {}, Height: {}, Format: {}, Count: {}, SkipWrapping: {}", pDesc->Width, pDesc->Height,
-@@ -883,7 +884,7 @@ HRESULT DxgiFactoryWrappedCalls::CreateSwapChainForCoreWindow(IDXGIFactory2* rea
+@@ -883,7 +885,7 @@ HRESULT DxgiFactoryWrappedCalls::CreateSwapChainForCoreWindow(IDXGIFactory2* rea
  
      State::Instance().skipDxgiLoadChecks = true;
      auto result =
@@ -3500,17 +3527,20 @@ index 4aac366..c66a723 100644
      if (result == S_OK)
 diff --git a/b/OptiScaler/hooks/Dxgi_HookBypass.cpp b/b/OptiScaler/hooks/Dxgi_HookBypass.cpp
 new file mode 100644
-index 0000000..23b61bc
+index 0000000..977744f
 --- /dev/null
 +++ b/b/OptiScaler/hooks/Dxgi_HookBypass.cpp
-@@ -0,0 +1,212 @@
+@@ -0,0 +1,310 @@
 +#include "pch.h"
 +#include "Dxgi_HookBypass.h"
 +
 +#include <detours/detours.h>
 +#include <d3d12.h>
 +
++#include <algorithm>
++#include <cwctype>
 +#include <fstream>
++#include <tlhelp32.h>
 +#include <mutex>
 +#include <unordered_map>
 +#include <vector>
@@ -3648,8 +3678,7 @@ index 0000000..23b61bc
 +    VirtualProtect(trampoline, size, PAGE_EXECUTE_READ, &oldProtect);
 +    FlushInstructionCache(GetCurrentProcess(), trampoline, size);
 +
-+    LOG_INFO("DxgiHookBypass: {:X} is hooked ({} bytes patched), D3D12 swapchains use original code", (size_t) fn,
-+             patched);
++    LOG_INFO("DxgiHookBypass: {:X} is hooked ({} bytes patched), original code rebuilt", (size_t) fn, patched);
 +    return trampoline;
 +}
 +
@@ -3670,12 +3699,108 @@ index 0000000..23b61bc
 +}
 +} // namespace
 +
++bool DxgiHookBypass::MigotoLoaded()
++{
++    // 3DMigoto builds (XXMI, Rocket) carry "3Dmigoto" in their version resource.
++    bool found = false;
++    HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, GetCurrentProcessId());
++    if (snapshot == INVALID_HANDLE_VALUE)
++        return false;
++
++    MODULEENTRY32W entry { sizeof(entry) };
++    for (BOOL more = Module32FirstW(snapshot, &entry); more && !found; more = Module32NextW(snapshot, &entry))
++    {
++        DWORD handle = 0;
++        const DWORD size = GetFileVersionInfoSizeW(entry.szExePath, &handle);
++        if (size == 0)
++            continue;
++
++        std::vector<BYTE> data(size);
++        if (!GetFileVersionInfoW(entry.szExePath, 0, size, data.data()))
++            continue;
++
++        struct LangCodePage
++        {
++            WORD language;
++            WORD codePage;
++        }* translations = nullptr;
++        UINT translationsSize = 0;
++        if (!VerQueryValueW(data.data(), L"\\VarFileInfo\\Translation", (LPVOID*) &translations, &translationsSize) ||
++            translationsSize < sizeof(LangCodePage))
++            continue;
++
++        wchar_t key[64] {};
++        swprintf_s(key, L"\\StringFileInfo\\%04x%04x\\ProductName", translations[0].language,
++                   translations[0].codePage);
++        wchar_t* product = nullptr;
++        UINT productSize = 0;
++        if (VerQueryValueW(data.data(), key, (LPVOID*) &product, &productSize) && product != nullptr)
++        {
++            std::wstring name(product);
++            std::transform(name.begin(), name.end(), name.begin(), ::towlower);
++            found = name.find(L"3dmigoto") != std::wstring::npos;
++        }
++    }
++
++    CloseHandle(snapshot);
++    return found;
++}
++
++HRESULT DxgiHookBypass::CreateHiddenSwapChain(IDXGIFactory* factory, IUnknown* pDevice, DXGI_SWAP_CHAIN_DESC* pDesc,
++                                              IDXGISwapChain** ppSwapChain, void* fallback)
++{
++    using Fn = HRESULT(STDMETHODCALLTYPE*)(IDXGIFactory*, IUnknown*, DXGI_SWAP_CHAIN_DESC*, IDXGISwapChain**);
++
++    if (auto original = (Fn) Original(factory, SlotCreateSwapChain))
++    {
++        LOG_INFO("DxgiHookBypass: hidden DX11 swapchain created past dxgi hooks");
++        return original(factory, pDevice, pDesc, ppSwapChain);
++    }
++
++    if (fallback != nullptr)
++        return ((Fn) fallback)(factory, pDevice, pDesc, ppSwapChain);
++
++    return factory->CreateSwapChain(pDevice, pDesc, ppSwapChain);
++}
++
++HRESULT DxgiHookBypass::CreateHiddenSwapChainForHwnd(IDXGIFactory2* factory, IUnknown* pDevice, HWND hWnd,
++                                                     const DXGI_SWAP_CHAIN_DESC1* pDesc,
++                                                     const DXGI_SWAP_CHAIN_FULLSCREEN_DESC* pFullscreenDesc,
++                                                     IDXGIOutput* pRestrictToOutput, IDXGISwapChain1** ppSwapChain,
++                                                     void* fallback)
++{
++    using Fn = HRESULT(STDMETHODCALLTYPE*)(IDXGIFactory2*, IUnknown*, HWND, const DXGI_SWAP_CHAIN_DESC1*,
++                                           const DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, IDXGIOutput*, IDXGISwapChain1**);
++
++    if (auto original = (Fn) Original(factory, SlotCreateSwapChainForHwnd))
++    {
++        LOG_INFO("DxgiHookBypass: hidden DX11 swapchain created past dxgi hooks");
++        return original(factory, pDevice, hWnd, pDesc, pFullscreenDesc, pRestrictToOutput, ppSwapChain);
++    }
++
++    if (fallback != nullptr)
++        return ((Fn) fallback)(factory, pDevice, hWnd, pDesc, pFullscreenDesc, pRestrictToOutput, ppSwapChain);
++
++    return factory->CreateSwapChainForHwnd(pDevice, hWnd, pDesc, pFullscreenDesc, pRestrictToOutput, ppSwapChain);
++}
++
++HRESULT DxgiHookBypass::PresentHidden(IDXGISwapChain* swapchain, UINT syncInterval, UINT flags)
++{
++    using Fn = HRESULT(STDMETHODCALLTYPE*)(IDXGISwapChain*, UINT, UINT);
++    constexpr size_t SlotPresent = 8; // IUnknown 0-2, IDXGIObject 3-6, IDXGIDeviceSubObject 7, IDXGISwapChain 8
++
++    if (auto original = (Fn) Original(swapchain, SlotPresent))
++        return original(swapchain, syncInterval, flags);
++
++    return swapchain->Present(syncInterval, flags);
++}
++
 +HRESULT DxgiHookBypass::CreateSwapChain(IDXGIFactory* factory, IUnknown* pDevice, DXGI_SWAP_CHAIN_DESC* pDesc,
 +                                        IDXGISwapChain** ppSwapChain)
 +{
 +    using Fn = HRESULT(STDMETHODCALLTYPE*)(IDXGIFactory*, IUnknown*, DXGI_SWAP_CHAIN_DESC*, IDXGISwapChain**);
 +
-+    if (IsD3D12Queue(pDevice))
++    if (IsD3D12Queue(pDevice) && MigotoLoaded())
 +    {
 +        if (auto original = (Fn) Original(factory, SlotCreateSwapChain))
 +            return original(factory, pDevice, pDesc, ppSwapChain);
@@ -3692,7 +3817,7 @@ index 0000000..23b61bc
 +    using Fn = HRESULT(STDMETHODCALLTYPE*)(IDXGIFactory2*, IUnknown*, HWND, const DXGI_SWAP_CHAIN_DESC1*,
 +                                           const DXGI_SWAP_CHAIN_FULLSCREEN_DESC*, IDXGIOutput*, IDXGISwapChain1**);
 +
-+    if (IsD3D12Queue(pDevice))
++    if (IsD3D12Queue(pDevice) && MigotoLoaded())
 +    {
 +        if (auto original = (Fn) Original(factory, SlotCreateSwapChainForHwnd))
 +            return original(factory, pDevice, hWnd, pDesc, pFullscreenDesc, pRestrictToOutput, ppSwapChain);
@@ -3708,7 +3833,7 @@ index 0000000..23b61bc
 +    using Fn = HRESULT(STDMETHODCALLTYPE*)(IDXGIFactory2*, IUnknown*, IUnknown*, const DXGI_SWAP_CHAIN_DESC1*,
 +                                           IDXGIOutput*, IDXGISwapChain1**);
 +
-+    if (IsD3D12Queue(pDevice))
++    if (IsD3D12Queue(pDevice) && MigotoLoaded())
 +    {
 +        if (auto original = (Fn) Original(factory, SlotCreateSwapChainForCoreWindow))
 +            return original(factory, pDevice, pWindow, pDesc, pRestrictToOutput, ppSwapChain);
@@ -3718,10 +3843,10 @@ index 0000000..23b61bc
 +}
 diff --git a/b/OptiScaler/hooks/Dxgi_HookBypass.h b/b/OptiScaler/hooks/Dxgi_HookBypass.h
 new file mode 100644
-index 0000000..900d520
+index 0000000..5bb8a0b
 --- /dev/null
 +++ b/b/OptiScaler/hooks/Dxgi_HookBypass.h
-@@ -0,0 +1,28 @@
+@@ -0,0 +1,45 @@
 +#pragma once
 +#include "SysUtils.h"
 +#include <dxgi1_6.h>
@@ -3749,6 +3874,23 @@ index 0000000..900d520
 +HRESULT CreateSwapChainForCoreWindow(IDXGIFactory2* factory, IUnknown* pDevice, IUnknown* pWindow,
 +                                     const DXGI_SWAP_CHAIN_DESC1* pDesc, IDXGIOutput* pRestrictToOutput,
 +                                     IDXGISwapChain1** ppSwapChain);
++
++// azur9: the Dx11wDx12 bridge keeps the game's DX11 swapchain on a hidden window and presents it every frame,
++// while the picture reaches the screen through the DX12 frame-generation swapchain. Capture tools (NVIDIA App
++// recording / Instant Replay, ...) that inline-hook dxgi.dll latched onto the hidden one and stopped recording when
++// the game took focus. The hidden swapchain is therefore created and presented past every inline hook on dxgi.dll;
++// the visible DX12 swapchain goes through them as usual. fallback is used when the original code can't be rebuilt.
++HRESULT CreateHiddenSwapChain(IDXGIFactory* factory, IUnknown* pDevice, DXGI_SWAP_CHAIN_DESC* pDesc,
++                              IDXGISwapChain** ppSwapChain, void* fallback);
++HRESULT CreateHiddenSwapChainForHwnd(IDXGIFactory2* factory, IUnknown* pDevice, HWND hWnd,
++                                     const DXGI_SWAP_CHAIN_DESC1* pDesc,
++                                     const DXGI_SWAP_CHAIN_FULLSCREEN_DESC* pFullscreenDesc,
++                                     IDXGIOutput* pRestrictToOutput, IDXGISwapChain1** ppSwapChain, void* fallback);
++HRESULT PresentHidden(IDXGISwapChain* swapchain, UINT syncInterval, UINT flags);
++
++// azur9: the azur7 D3D12 bypass exists for 3DMigoto (XXMI Mods); without it loaded, D3D12 swapchains are created
++// through the hooks so capture tools can see them.
++bool MigotoLoaded();
 +} // namespace DxgiHookBypass
 diff --git a/b/OptiScaler/hudfix/Hudfix_Dx11.cpp b/b/OptiScaler/hudfix/Hudfix_Dx11.cpp
 new file mode 100644
@@ -9407,18 +9549,18 @@ index bd70905..026546f 100644
  
 diff --git a/b/OptiScaler/resource_build_commit.h b/b/OptiScaler/resource_build_commit.h
 new file mode 100644
-index 0000000..87ba888
+index 0000000..bb4ccc2
 --- /dev/null
 +++ b/b/OptiScaler/resource_build_commit.h
 @@ -0,0 +1 @@
-+#define VER_BUILD_COMMIT "8802b2b4-azur8"
++#define VER_BUILD_COMMIT "8802b2b4-azur9"
 diff --git a/b/OptiScaler/resource_build_date.h b/b/OptiScaler/resource_build_date.h
 new file mode 100644
-index 0000000..bee1bb5
+index 0000000..e419c18
 --- /dev/null
 +++ b/b/OptiScaler/resource_build_date.h
 @@ -0,0 +1 @@
-+#define VER_BUILD_DATE "20261129_204117"
++#define VER_BUILD_DATE "20261130_134845"
 diff --git a/b/OptiScaler/resource_tracking/ResTrack_dx11.cpp b/b/OptiScaler/resource_tracking/ResTrack_dx11.cpp
 new file mode 100644
 index 0000000..2ba6ed3
@@ -10498,12 +10640,14 @@ index ba2cd61..c701b67 100644
      {
          bool valid;
 diff --git a/a/OptiScaler/with_dx12/dx11_with_dx12_sc.cpp b/b/OptiScaler/with_dx12/dx11_with_dx12_sc.cpp
-index c23fcbd..d089342 100644
+index c23fcbd..35ef439 100644
 --- a/a/OptiScaler/with_dx12/dx11_with_dx12_sc.cpp
 +++ b/b/OptiScaler/with_dx12/dx11_with_dx12_sc.cpp
-@@ -6,6 +6,11 @@
+@@ -5,7 +5,13 @@
+ #include <dlssnr/DlssNrFeature_Dx12.h>
  
  #include <hooks/FG_Hooks.h>
++#include <hooks/Dxgi_HookBypass.h>
  #include <menu/menu_overlay_dx.h>
 +#include <proxies/XeFG_Proxy.h>
 +#include <framegen/xefg/xefg_present_stats.h>
@@ -10513,7 +10657,7 @@ index c23fcbd..d089342 100644
  
  #include <Util.h>
  #include <Config.h>
-@@ -117,6 +122,12 @@ Dx11wDx12SC::Dx11wDx12SC(IDXGISwapChain* real, IDXGISwapChain4* fgSC, ID3D11Devi
+@@ -117,6 +123,12 @@ Dx11wDx12SC::Dx11wDx12SC(IDXGISwapChain* real, IDXGISwapChain4* fgSC, ID3D11Devi
          }
      }
  
@@ -10526,7 +10670,7 @@ index c23fcbd..d089342 100644
      if (WithDx12::PrepareD3D12ForD3D11(_dx11Device, D3D_FEATURE_LEVEL_11_0))
      {
          _dx12Device = WithDx12::GetD3D12Device();
-@@ -128,6 +139,7 @@ Dx11wDx12SC::Dx11wDx12SC(IDXGISwapChain* real, IDXGISwapChain4* fgSC, ID3D11Devi
+@@ -128,6 +140,7 @@ Dx11wDx12SC::Dx11wDx12SC(IDXGISwapChain* real, IDXGISwapChain4* fgSC, ID3D11Devi
      }
  
      State::Instance().swapchainInteropApi = SwapchainInteropApi::Dx11wDx12;
@@ -10534,7 +10678,7 @@ index c23fcbd..d089342 100644
  
      _RefreshCachedSwapchainDesc();
  
-@@ -140,6 +152,9 @@ Dx11wDx12SC::~Dx11wDx12SC()
+@@ -140,6 +153,9 @@ Dx11wDx12SC::~Dx11wDx12SC()
      MenuOverlayDx::CleanupRenderTarget(true, _handle);
      _ReleaseInteropObjects();
  
@@ -10544,7 +10688,7 @@ index c23fcbd..d089342 100644
      SafeRelease(_real4);
      SafeRelease(_real3);
      SafeRelease(_real2);
-@@ -256,10 +271,19 @@ ULONG STDMETHODCALLTYPE Dx11wDx12SC::Release()
+@@ -256,10 +272,19 @@ ULONG STDMETHODCALLTYPE Dx11wDx12SC::Release()
          auto fg = State::Instance().currentFG;
          if (fg != nullptr && fg->Mutex.getOwner() != 1 && fg->SwapchainContext() != nullptr)
          {
@@ -10564,7 +10708,7 @@ index c23fcbd..d089342 100644
          delete this;
      }
  
-@@ -302,6 +326,10 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::Present(UINT SyncInterval, UINT Flags)
+@@ -302,6 +327,10 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::Present(UINT SyncInterval, UINT Flags)
      if ((Flags & DXGI_PRESENT_TEST) != 0)
          return _real->Present(SyncInterval, Flags);
  
@@ -10575,7 +10719,7 @@ index c23fcbd..d089342 100644
      if (!_InitInteropObjects())
          return DXGI_ERROR_DEVICE_REMOVED;
  
-@@ -322,6 +350,12 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::Present(UINT SyncInterval, UINT Flags)
+@@ -322,6 +351,12 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::Present(UINT SyncInterval, UINT Flags)
      if (!_WaitForInteropCopyOnPresentQueue())
          return DXGI_ERROR_DEVICE_REMOVED;
  
@@ -10588,7 +10732,7 @@ index c23fcbd..d089342 100644
      // The bridge has already copied the final DX11 image to this DX12 backbuffer.
      // Run on the presenting queue after its copy wait, including when FG is paused.
      DlssNr::ApplyToFinishedPicture(_fgSwapChain, _fg->GetCommandQueue());
-@@ -329,14 +363,12 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::Present(UINT SyncInterval, UINT Flags)
+@@ -329,14 +364,12 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::Present(UINT SyncInterval, UINT Flags)
      const bool fgHookedPresenter =
          State::Instance().currentFGSwapchain == _fgSwapChain && !FGHooks::IsDx12InteropPresentSC(_fgSwapChain);
  
@@ -10608,7 +10752,17 @@ index c23fcbd..d089342 100644
  
      LOG_DEBUG("frame {}, dx11Index {}, real3Index {}, fakeIndex {}, bufferCount {}", State::Instance().frameCount,
                dx11Index, _real3 != nullptr ? _real3->GetCurrentBackBufferIndex() : 0xFFFFFFFF, _currentFakeIndex,
-@@ -355,6 +387,34 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::Present(UINT SyncInterval, UINT Flags)
+@@ -347,7 +380,8 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::Present(UINT SyncInterval, UINT Flags)
+         UINT realFlags = Flags;
+ 
+         // Do not wait for it
+-        auto realPresentResult = _real->Present(0, realFlags);
++        // azur9: past dxgi inline hooks, so capture tools never latch onto this hidden swapchain.
++        auto realPresentResult = DxgiHookBypass::PresentHidden(_real, 0, realFlags);
+ 
+         if (FAILED(realPresentResult))
+             LOG_WARN("hidden real DX11 Present failed: {:X}", (UINT) realPresentResult);
+@@ -355,6 +389,34 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::Present(UINT SyncInterval, UINT Flags)
  
      auto result = _fgSwapChain->Present(SyncInterval, Flags);
  
@@ -10643,7 +10797,7 @@ index c23fcbd..d089342 100644
      if (SUCCEEDED(result))
          _AdvanceFakeBackBufferIndex();
      else
-@@ -373,6 +433,11 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::SetFullscreenState(BOOL Fullscreen, IDXGI
+@@ -373,6 +435,11 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::SetFullscreenState(BOOL Fullscreen, IDXGI
      LOG_DEBUG("Dx11wDx12SC SetFullscreenState: {}, target: {:X}, caller: {}", Fullscreen, (size_t) pTarget,
                Util::WhoIsTheCaller(_ReturnAddress()));
  
@@ -10655,7 +10809,7 @@ index c23fcbd..d089342 100644
      State::Instance().realExclusiveFullscreen = Fullscreen;
  
      if (_fgSwapChain != nullptr)
-@@ -404,8 +469,11 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::GetDesc(DXGI_SWAP_CHAIN_DESC* pDesc)
+@@ -404,8 +471,11 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::GetDesc(DXGI_SWAP_CHAIN_DESC* pDesc)
  HRESULT STDMETHODCALLTYPE Dx11wDx12SC::ResizeBuffers(UINT BufferCount, UINT Width, UINT Height, DXGI_FORMAT NewFormat,
                                                       UINT SwapChainFlags)
  {
@@ -10669,7 +10823,7 @@ index c23fcbd..d089342 100644
  
      if (!DlssNr::WaitForFinishedPicture())
          return DXGI_ERROR_DEVICE_REMOVED;
-@@ -421,12 +489,17 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::ResizeBuffers(UINT BufferCount, UINT Widt
+@@ -421,12 +491,17 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::ResizeBuffers(UINT BufferCount, UINT Widt
  
      HRESULT fgResult = DXGI_ERROR_DEVICE_REMOVED;
      if (SUCCEEDED(realResult) && _fgSwapChain != nullptr)
@@ -10689,7 +10843,7 @@ index c23fcbd..d089342 100644
          _RefreshCachedSwapchainDesc();
  
          if (Config::Instance()->FGEnabled.value_or_default())
-@@ -621,8 +694,15 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::ResizeBuffers1(UINT BufferCount, UINT Wid
+@@ -621,8 +696,15 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::ResizeBuffers1(UINT BufferCount, UINT Wid
                                                        UINT SwapChainFlags, const UINT* pCreationNodeMask,
                                                        IUnknown* const* ppPresentQueue)
  {
@@ -10707,7 +10861,7 @@ index c23fcbd..d089342 100644
  
      if (!DlssNr::WaitForFinishedPicture())
          return DXGI_ERROR_DEVICE_REMOVED;
-@@ -633,21 +713,25 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::ResizeBuffers1(UINT BufferCount, UINT Wid
+@@ -633,21 +715,25 @@ HRESULT STDMETHODCALLTYPE Dx11wDx12SC::ResizeBuffers1(UINT BufferCount, UINT Wid
      MenuOverlayDx::CleanupRenderTarget(true, _handle);
      _ReleaseInteropBackBuffers();
  
@@ -10738,7 +10892,7 @@ index c23fcbd..d089342 100644
          _RefreshCachedSwapchainDesc();
  
          if (Config::Instance()->FGEnabled.value_or_default())
-@@ -1159,6 +1243,110 @@ bool Dx11wDx12SC::_WaitForCopyQueueIdle()
+@@ -1159,6 +1245,110 @@ bool Dx11wDx12SC::_WaitForCopyQueueIdle()
      return true;
  }
  
@@ -10849,7 +11003,7 @@ index c23fcbd..d089342 100644
  void Dx11wDx12SC::_ReleaseInteropBackBuffers()
  {
      _interopInitialized = false;
-@@ -1213,6 +1401,28 @@ void Dx11wDx12SC::_RefreshCachedSwapchainDesc()
+@@ -1213,6 +1403,28 @@ void Dx11wDx12SC::_RefreshCachedSwapchainDesc()
      _bufferCount = ResolveBufferCount(_real, _real1);
      _bufferFormat = ResolveBufferFormat(_real, _real1);
      _currentFakeIndex = _bufferCount > 0 ? _currentFakeIndex : 0;
