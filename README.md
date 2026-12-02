@@ -2,18 +2,22 @@
 
 <div align="center">
 
-# Azur Promilia Graphics Toolbox v1.5.4
+# Azur Promilia Graphics Toolbox v1.5.5
 
 **Enable DLSS5 image enhancement, frame generation, and blur removal for Azur Promilia with one click. Install without tedious manual file replacement.**
 
 Azur Promilia edition · DLSS5 · Intel XeSS · OptiScaler · 简体中文 / English
 
-Version 1.5.4 fixes a false “A bundled script was modified” warning when launching with Mods and improves OptiScaler frame generation. This repository's unpacked build includes the RTX 50 resource pack. RTX 20–40 users should choose the matching 1.5.4 distribution.
+Version 1.5.5 adds first-person view and improves OptiScaler stability and the home page. Updating is strongly recommended. This repository's unpacked build includes the RTX 50 resource pack. RTX 20–40 users should choose the matching 1.5.5 distribution.
 
-## What's New in 1.5.4
+## What's New in 1.5.5
 
-- Fixed a false “A bundled script was modified” warning that prevented launching with Mods.
-- Improved OptiScaler frame generation.
+- Added first-person view. Press Z in the open world to switch to the character's view, and 8 to hide the HUD. Field of view and eye position are adjustable under Mods → Function Mods. Use Start with Mods.
+- Appearance Mods and function Mods now work together with OptiScaler frame generation.
+- Added a DLSS5 switch to home-page Quick settings and one-click OptiScaler settings reset.
+- Improved OptiScaler stability, including fixes for RTX 50 hangs during cutscenes, loading screens, and scene changes.
+
+**Known issue:** With Start with Mods and OptiScaler frame generation, NVIDIA recording can stop after switching windows, and some PCs freeze. Use OBS or start without Mods when recording.
 
 </div>
 

@@ -2,7 +2,8 @@
 # Same steps as the standalone package that was verified in game (AP_Mod_Standalone\start.ps1):
 #   inject: CreateProcess (suspended unless delayMs > 0) -> VirtualAllocEx/WriteProcessMemory -> CreateRemoteThread(LoadLibraryW) -> resume
 #   hook:   SetWindowsHookEx(WH_CBT, CBTProc of the DLL) -> start the game -> unhook once the DLL is mapped (or on timeout)
-# Request (JSON file): gameExe, dll, args, mode ('inject'|'hook'), delayMs, hookTimeoutSec, result (path for the result JSON).
+# Request (JSON file): gameExe, dll, extraDlls (optional, loaded after dll by remote-thread LoadLibraryW in both modes,
+# e.g. the AzurLua host), args, mode ('inject'|'hook'), delayMs, hookTimeoutSec, result (path for the result JSON).
 # -ShareFor <pid>: (started by this script, elevated) waits for the loader's "Rocket" shared memory in that game and
 # opens it to the signed-in user at medium integrity, so the unelevated toolbox can switch Mods live (see live.ts).
 param([string]$Request, [int]$ShareFor = 0)
@@ -66,6 +67,11 @@ try {
     $Dll = [string]$req.dll
     if (-not (Test-Path -LiteralPath $GameExe -PathType Leaf)) { Stop-Launch 'missing' $GameExe }
     if (-not (Test-Path -LiteralPath $Dll -PathType Leaf)) { Stop-Launch 'missing' $Dll }
+    $ExtraDlls = @(@($req.extraDlls) | Where-Object { $_ } | ForEach-Object { [string]$_ })
+    if ($ExtraDlls.Count -gt 8) { Stop-Launch 'missing' 'too many extra DLLs' }
+    foreach ($extra in $ExtraDlls) {
+        if (-not [IO.Path]::IsPathRooted($extra) -or [IO.Path]::GetExtension($extra) -ine '.dll' -or -not (Test-Path -LiteralPath $extra -PathType Leaf)) { Stop-Launch 'missing' $extra }
+    }
     if ([IO.Path]::GetFileName($GameExe) -inotmatch '^AzurPromilia(JP)?\.exe$') { Stop-Launch 'missing' $GameExe }
     if (Get-Process -Name 'AzurPromilia','AzurPromiliaJP' -ErrorAction SilentlyContinue) { Stop-Launch 'running' 'Game is already running' }
     $Mode = [string]$req.mode
@@ -143,8 +149,17 @@ public static class AzurModLoader {
 }
 '@
 
-    function Test-Loaded([int]$procId) {
-        try { return [bool]((Get-Process -Id $procId).Modules | Where-Object { $_.FileName -ieq $Dll }) } catch { return $false }
+    function Test-Loaded([int]$procId, [string]$path = $Dll) {
+        try { return [bool]((Get-Process -Id $procId).Modules | Where-Object { $_.FileName -ieq $path }) } catch { return $false }
+    }
+    # Extra DLLs go in after the loader, with the same remote-thread LoadLibraryW; a failure leaves the game running.
+    $extraResults = @()
+    function Add-Extras($hProcess) {
+        foreach ($extra in $ExtraDlls) {
+            $item = [ordered]@{ path = $extra; injected = $false; loaded = $false }
+            try { [AzurModLoader]::Inject($hProcess, $extra) | Out-Null; $item.injected = $true } catch { $item.detail = $_.Exception.Message }
+            $script:extraResults += $item
+        }
     }
 
     $log = Join-Path ([IO.Path]::GetDirectoryName($Dll)) 'd3d11_log.txt'
@@ -158,6 +173,7 @@ public static class AzurModLoader {
             while ((Get-Date) -lt $deadline -and -not (Test-Loaded $pi.pid)) { Start-Sleep -Milliseconds 500 }
             $out.injected = (Test-Loaded $pi.pid)
         } finally { [AzurModLoader]::UnhookWindowsHookEx($hook) | Out-Null }
+        if ($ExtraDlls.Count -and (Get-Process -Id $pi.pid -ErrorAction SilentlyContinue)) { Add-Extras $pi.hProcess }
     } else {
         $suspended = ($DelayMs -le 0)
         try { $pi = [AzurModLoader]::Start($GameExe, $GameArgs, $suspended) } catch { $m = $_.Exception.Message; if ($m -match 'error 740') { Stop-Launch 'elevation' $m } else { Stop-Launch 'create' $m } }
@@ -171,6 +187,11 @@ public static class AzurModLoader {
             # The game keeps running without Mods, as with Rocket.
             $out.injected = $false
             $out.detail = $_.Exception.Message
+        }
+        try {
+            # Independent of the loader. For AzurLua this is AzurLuaBootstrap.dll, which waits inside the game until IL2CPP is up
+            # and only then loads the host (loading the host itself here crashed il2cpp_init).
+            if ($ExtraDlls.Count) { Add-Extras $pi.hProcess }
         } finally {
             if ($suspended) { [AzurModLoader]::ResumeThread($pi.hThread) | Out-Null }
         }
@@ -189,6 +210,8 @@ public static class AzurModLoader {
         Start-Sleep -Milliseconds 150
     }
     $out.loaded = (Test-Loaded $pi.pid)
+    foreach ($item in $extraResults) { $item.loaded = (Test-Loaded $pi.pid $item.path) }
+    if ($ExtraDlls.Count) { $out.extras = @($extraResults) }
     # A game that exits within seconds usually handed over to another copy (e.g. one the official launcher started).
     $out.exited = -not [bool](Get-Process -Id $pi.pid -ErrorAction SilentlyContinue)
     # Graphics modules in the game, for diagnosing other add-ons (OptiScaler, ReShade) next to the Mod loader.

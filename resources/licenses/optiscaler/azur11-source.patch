@@ -188,7 +188,7 @@ index 7a9c8e5..129d13c 100644
  
      void CheckUpscalerFiles();
 diff --git a/a/OptiScaler/OptiScaler.vcxproj b/b/OptiScaler/OptiScaler.vcxproj
-index 98cf7c2..ddc018b 100644
+index 98cf7c2..729b1b9 100644
 --- a/a/OptiScaler/OptiScaler.vcxproj
 +++ b/b/OptiScaler/OptiScaler.vcxproj
 @@ -1,972 +1,983 @@
@@ -1435,7 +1435,7 @@ index 98cf7c2..ddc018b 100644
 +copy NUL "$(SolutionDir)x64\Release\a\!! EXTRACT ALL FILES TO GAME FOLDER !!" /Y</Command>
 +    </PostBuildEvent>
 +    <PreBuildEvent>
-+      <Command>powershell -NoProfile -Command "Start-Sleep -Milliseconds 1500; $date = Get-Date -Format 'yyyyMMdd_HHmmss'; $commit = '8802b2b4-azur9'; if (-not $commit) { $commit = 'unknown' }; Set-Content -Path '$(ProjectDir)resource_build_date.h' -Value ('#define VER_BUILD_DATE \"' + $date + '\"') -Force; Set-Content -Path '$(ProjectDir)resource_build_commit.h' -Value ('#define VER_BUILD_COMMIT \"' + $commit + '\"') -Force;"</Command>
++      <Command>powershell -NoProfile -Command "Start-Sleep -Milliseconds 1500; $date = Get-Date -Format 'yyyyMMdd_HHmmss'; $commit = '8802b2b4-azur11'; if (-not $commit) { $commit = 'unknown' }; Set-Content -Path '$(ProjectDir)resource_build_date.h' -Value ('#define VER_BUILD_DATE \"' + $date + '\"') -Force; Set-Content -Path '$(ProjectDir)resource_build_commit.h' -Value ('#define VER_BUILD_COMMIT \"' + $commit + '\"') -Force;"</Command>
 +    </PreBuildEvent>
 +  </ItemDefinitionGroup>
 +  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseDebug|x64'">
@@ -1467,7 +1467,7 @@ index 98cf7c2..ddc018b 100644
 +      <Command>powershell -Command "$timestamp = Get-Date -Format 'yyyyMMdd_HHmmss'; $fileName = '$(OutDir)OptiScaler_' + $timestamp + '.7z'; $backupFileName = '$(OutDir)OptiScaler_' + $timestamp + '_Backup.7z'; &amp; '7z.exe' a -t7z $fileName '$(TargetPath)'; &amp; '7z.exe' a -t7z $backupFileName '$(OutDir)$(TargetName).*'"</Command>
 +    </PostBuildEvent>
 +    <PreBuildEvent>
-+      <Command>powershell -NoProfile -Command "Start-Sleep -Milliseconds 1500; $date = Get-Date -Format 'yyyyMMdd_HHmmss'; $commit = '8802b2b4-azur9'; if (-not $commit) { $commit = 'unknown' }; Set-Content -Path '$(ProjectDir)resource_build_date.h' -Value ('#define VER_BUILD_DATE \"' + $date + '\"') -Force; Set-Content -Path '$(ProjectDir)resource_build_commit.h' -Value ('#define VER_BUILD_COMMIT \"' + $commit + '\"') -Force;"</Command>
++      <Command>powershell -NoProfile -Command "Start-Sleep -Milliseconds 1500; $date = Get-Date -Format 'yyyyMMdd_HHmmss'; $commit = '8802b2b4-azur11'; if (-not $commit) { $commit = 'unknown' }; Set-Content -Path '$(ProjectDir)resource_build_date.h' -Value ('#define VER_BUILD_DATE \"' + $date + '\"') -Force; Set-Content -Path '$(ProjectDir)resource_build_commit.h' -Value ('#define VER_BUILD_COMMIT \"' + $commit + '\"') -Force;"</Command>
 +    </PreBuildEvent>
 +  </ItemDefinitionGroup>
 +  <PropertyGroup>
@@ -9549,18 +9549,18 @@ index bd70905..026546f 100644
  
 diff --git a/b/OptiScaler/resource_build_commit.h b/b/OptiScaler/resource_build_commit.h
 new file mode 100644
-index 0000000..bb4ccc2
+index 0000000..fcd4349
 --- /dev/null
 +++ b/b/OptiScaler/resource_build_commit.h
 @@ -0,0 +1 @@
-+#define VER_BUILD_COMMIT "8802b2b4-azur9"
++#define VER_BUILD_COMMIT "8802b2b4-azur11"
 diff --git a/b/OptiScaler/resource_build_date.h b/b/OptiScaler/resource_build_date.h
 new file mode 100644
-index 0000000..e419c18
+index 0000000..124e4e4
 --- /dev/null
 +++ b/b/OptiScaler/resource_build_date.h
 @@ -0,0 +1 @@
-+#define VER_BUILD_DATE "20261130_134845"
++#define VER_BUILD_DATE "20261201_112028"
 diff --git a/b/OptiScaler/resource_tracking/ResTrack_dx11.cpp b/b/OptiScaler/resource_tracking/ResTrack_dx11.cpp
 new file mode 100644
 index 0000000..2ba6ed3
