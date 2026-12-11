@@ -2,22 +2,23 @@
 
 <div align="center">
 
-# Azur Promilia Graphics Toolbox v1.5.5
+# Azur Promilia Graphics Toolbox v1.6.0
 
-**Enable DLSS5 image enhancement, frame generation, and blur removal for Azur Promilia with one click. Install without tedious manual file replacement.**
+**Enable DLSS5 image enhancement, frame generation, and blur removal for Azur Promilia.**
 
-Azur Promilia edition · DLSS5 · Intel XeSS · OptiScaler · 简体中文 / English
+Azur Promilia edition · DLSS5 · Intel XeSS · OptiScaler · Mods · 中文 / English
 
-Version 1.5.5 adds first-person view and improves OptiScaler stability and the home page. Updating is strongly recommended. This repository's unpacked build includes the RTX 50 resource pack. RTX 20–40 users should choose the matching 1.5.5 distribution.
+[Download v1.6.0](https://github.com/modulus-dot/azurpromilia-toolbox/releases/tag/v1.6.0) · [Quark share](https://pan.quark.cn/s/2c62a41c3873)
 
-## What's New in 1.5.5
+The universal installer supports all GPUs. Download the matching quality pack from the Updates page. Full installers include the quality pack. Choose RTX50 for RTX 50 GPUs, or RTX20-40 for RTX 20/30/40, AMD and Intel GPUs.
 
-- Added first-person view. Press Z in the open world to switch to the character's view, and 8 to hide the HUD. Field of view and eye position are adjustable under Mods → Function Mods. Use Start with Mods.
-- Appearance Mods and function Mods now work together with OptiScaler frame generation.
-- Added a DLSS5 switch to home-page Quick settings and one-click OptiScaler settings reset.
-- Improved OptiScaler stability, including fixes for RTX 50 hangs during cutscenes, loading screens, and scene changes.
+## What's New in 1.6.0
 
-**Known issue:** With Start with Mods and OptiScaler frame generation, NVIDIA recording can stop after switching windows, and some PCs freeze. Use OBS or start without Mods when recording.
+- Quality packs include OptiScaler azur18, with fixes for appearance Mod overlays, windowed mouse input and stability.
+- OptiScaler DLSS5 defaults to activation with F9 after entering the open world. The startup setting is configurable.
+- Added a no-quality-plugin mode, AzurLua-Wardrobe outfit support, and more resilient restore and uninstall behavior.
+
+In 1.5.5, NVIDIA recording could stop after switching windows when starting with Mods and OptiScaler frame generation, and some PCs could freeze. OBS or starting without Mods were suggested for recording.
 
 </div>
 
@@ -49,9 +50,9 @@ The built-in frame rate overlay appears in the upper-left corner. It shows frame
 
 ## How to Use
 
-To clone this repository with Git, install Git LFS first, then run `git lfs pull` after cloning to download the complete application and resource package.
+The unpacked application in this repository is the older 1.5.5 build. Use the release download above for 1.6.0. To clone the repository, install Git LFS and run `git lfs pull` after cloning.
 
-1. **Download and extract** the archive, then double-click **AzurFrameToolbox.exe**.
+1. **Download and run** the Windows installer. For the portable ZIP, extract it and run **AzurFrameToolbox.exe**.
 2. **Locate the game.** The toolbox automatically searches for Azur Promilia and its official launcher. If it cannot find them, click “Browse…” and select AzurPromilia.exe.
 3. **Click “Install Frame Generation Components.”** Installation takes about one or two minutes, and original files are backed up automatically.
 4. **Click “Launch Game.”** The toolbox opens the official launcher. Start the game there as usual.
@@ -68,7 +69,7 @@ To remove the changes, open “Restore and Uninstall” and select **Restore to 
 - **Custom hotkeys:** press the key combination you want to use.
 - **Diagnostics and feedback:** reads game logs to report whether frame generation is running and why it may not be, with one-click feedback package export.
 - **Optional blur removal:** replaces the game’s blur resources and can be reverted at any time.
-- **Safe restoration:** files are backed up before changes are written, and failures roll back automatically. Updates open the download page in a browser and never download or run files automatically.
+- **Safe restoration:** files are backed up before changes are written, and failures roll back automatically. In-app updates verify signatures and file hashes, and full downloads are available in the browser.
 
 ## FAQ
 
