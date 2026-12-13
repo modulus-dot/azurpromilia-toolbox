@@ -2,21 +2,21 @@
 
 <div align="center">
 
-# 蓝色星原画质工具箱 v1.6.0
+# 蓝色星原画质工具箱 v1.6.1
 
 **给《蓝色星原》一键开启 DLSS5 画质增强、插帧和反虚化。**
 
 `蓝色星原特供` · DLSS5 · Intel XeSS · OptiScaler · Mod 管理 · 中文 / English
 
-[下载 1.6.0](https://github.com/modulus-dot/azurpromilia-toolbox/releases/tag/v1.6.0) · [夸克网盘](https://pan.quark.cn/s/2c62a41c3873)
+[下载 1.6.1](https://github.com/modulus-dot/azurpromilia-toolbox/releases/tag/v1.6.1) · [夸克网盘](https://pan.quark.cn/s/2c62a41c3873)
 
 通用安装包适用于所有显卡，画质包可在软件更新页下载。完整版包含对应画质包，RTX 50 用户选择 RTX50 版，RTX 20/30/40、AMD 和 Intel 用户选择 RTX20-40 版。
 
-## 1.6.0 更新内容
+## 1.6.1 更新内容
 
-- 画质包升级至 OptiScaler azur18，修复帧生成与外观 Mod 共用时的面板显示、窗口化点击及稳定性问题。
-- OptiScaler 的 DLSS5 画质增强默认在进入大世界后按 F9 开启，可在设置中调整。
-- 新增「不使用画质插件」方案，支持 AzurLua-Wardrobe 装扮功能 Mod，并增强恢复与卸载容错。
+- 新增 AhKiu69 的内置功能 Mod「奇波蛋提示」v0.1.11，默认关闭，可在大世界显示附近野外奇波蛋图标和距离。
+- 内置「奇波超视距」更新到 v0.1.3，开启后无需按键即可提示远处特殊奇波。
+- 新增内置功能 Mod 更新提示；软件更新说明按界面语言显示，并可在说明框内滚动。
 
 1.5.5 曾记录的问题：以 Mod 启动并开启 OptiScaler 插帧时，切换窗口后 NVIDIA 录制可能中断，部分电脑可能卡死。录制时可使用 OBS 或不用 Mod 启动。
 

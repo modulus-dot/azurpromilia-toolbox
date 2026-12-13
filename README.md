@@ -2,21 +2,21 @@
 
 <div align="center">
 
-# Azur Promilia Graphics Toolbox v1.6.0
+# Azur Promilia Graphics Toolbox v1.6.1
 
 **Enable DLSS5 image enhancement, frame generation, and blur removal for Azur Promilia.**
 
 Azur Promilia edition · DLSS5 · Intel XeSS · OptiScaler · Mods · 中文 / English
 
-[Download v1.6.0](https://github.com/modulus-dot/azurpromilia-toolbox/releases/tag/v1.6.0) · [Quark share](https://pan.quark.cn/s/2c62a41c3873)
+[Download v1.6.1](https://github.com/modulus-dot/azurpromilia-toolbox/releases/tag/v1.6.1) · [Quark share](https://pan.quark.cn/s/2c62a41c3873)
 
 The universal installer supports all GPUs. Download the matching quality pack from the Updates page. Full installers include the quality pack. Choose RTX50 for RTX 50 GPUs, or RTX20-40 for RTX 20/30/40, AMD and Intel GPUs.
 
-## What's New in 1.6.0
+## What's New in 1.6.1
 
-- Quality packs include OptiScaler azur18, with fixes for appearance Mod overlays, windowed mouse input and stability.
-- OptiScaler DLSS5 defaults to activation with F9 after entering the open world. The startup setting is configurable.
-- Added a no-quality-plugin mode, AzurLua-Wardrobe outfit support, and more resilient restore and uninstall behavior.
+- Added the built-in Kibo eggs function Mod by AhKiu69 (v0.1.11), off by default. It shows nearby wild Kibo eggs and their distance while exploring.
+- Updated the built-in Kibo range Mod to v0.1.3. Special Kibo are marked at a distance while the Mod is enabled, without V or 9 hotkeys.
+- Added a one-time notice for new or updated built-in function Mods. Release notes now follow the interface language and scroll inside their panel.
 
 In 1.5.5, NVIDIA recording could stop after switching windows when starting with Mods and OptiScaler frame generation, and some PCs could freeze. OBS or starting without Mods were suggested for recording.
 
