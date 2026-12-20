@@ -1,28 +1,44 @@
 **English** | [简体中文](README.zh-CN.md)
 
-<div align="center">
+# Azur Promilia Graphics Toolbox v1.7.5
 
-# Azur Promilia Graphics Toolbox v1.6.1
+Adjust ReShade DLSS5 and frame generation in Azur Promilia. Organize appearance Mods by character and save your favorite combinations of outfits and Lua scripts as presets.
 
-**Enable DLSS5 image enhancement, frame generation, and blur removal for Azur Promilia.**
+[Release notes and SHA-256](https://github.com/modulus-dot/azurpromilia-toolbox/releases/tag/v1.7.5) · [Download page](https://dl.modulus.top/releases/azur-toolbox/1.7.5/index.html) · [Quark mirror](https://pan.quark.cn/s/2c62a41c3873)
 
-Azur Promilia edition · DLSS5 · Intel XeSS · OptiScaler · Mods · 中文 / English
+## Download and install
 
-[Download v1.6.1](https://github.com/modulus-dot/azurpromilia-toolbox/releases/tag/v1.6.1) · [Quark share](https://pan.quark.cn/s/2c62a41c3873)
+Choose **Core** if you only want Mods or prefer to download a quality pack later. To include the pack, choose the **Full** installer for your GPU.
 
-The universal installer supports all GPUs. Download the matching quality pack from the Updates page. Full installers include the quality pack. Choose RTX50 for RTX 50 GPUs, or RTX20-40 for RTX 20/30/40, AMD and Intel GPUs.
+| Windows x64 installer | Graphics card | Quality pack | Size |
+| --- | --- | --- | ---: |
+| [Core](https://github.com/modulus-dot/azurpromilia-toolbox/releases/download/v1.7.5/AzurFrameToolbox-1.7.5-Setup-x64.exe) | All GPUs | Download later | 144.8 MiB |
+| [Full RTX50](https://github.com/modulus-dot/azurpromilia-toolbox/releases/download/v1.7.5/AzurFrameToolbox-1.7.5-Full-RTX50-Setup-x64.exe) | GeForce RTX 50 series | Included | 372.0 MiB |
+| [Full RTX20-40](https://github.com/modulus-dot/azurpromilia-toolbox/releases/download/v1.7.5/AzurFrameToolbox-1.7.5-Full-RTX20-40-Setup-x64.exe) | GeForce RTX 20, 30 or 40 series, AMD or Intel | Included | 381.5 MiB |
 
-## What's New in 1.6.1
+Already installed? Check for updates under **Updates**. The updater keeps your existing quality pack.
 
-- Added the built-in Kibo eggs function Mod by AhKiu69 (v0.1.11), off by default. It shows nearby wild Kibo eggs and their distance while exploring.
-- Updated the built-in Kibo range Mod to v0.1.3. Special Kibo are marked at a distance while the Mod is enabled, without V or 9 hotkeys.
-- Added a one-time notice for new or updated built-in function Mods. Release notes now follow the interface language and scroll inside their panel.
+Run one of the `.exe` installers above. The executable in the repository root is an older build. GitHub’s **Download ZIP** and **Source code** archives do not include the current installer.
 
-In 1.5.5, NVIDIA recording could stop after switching windows when starting with Mods and OptiScaler frame generation, and some PCs could freeze. OBS or starting without Mods were suggested for recording.
+## First launch
 
-</div>
+1. Check the game path on **Play**. If detection fails, select `AzurPromilia.exe` in the game folder or `AzurPromiliaJP.exe` for the Japanese version.
+2. For graphics enhancements or frame generation, Core users can get the matching quality pack from **Updates**. Select ReShade DLSS5 or OptiScaler under **DLSS5 & FG**. Deblur is optional.
+3. Enable your Mods on **Mods**, then select **Play with Mods**. Save combinations of appearance Mods and Lua scripts under **Presets → Mod presets**. Exported presets contain a list only. Install the Mods separately on another PC.
 
----
+Find **Kibo eggs** and **Kibo range** under **Function Mods**. For best results, enable Kibo range before your first login of the day.
+
+## Workshop downloads and mod packs in 1.7.5
+
+1. **Choose a Mod.** Open the Workshop from **Mods** and sign in or create a Modulus account. Select **Direct download** on the far right of an eligible card. Access depends on your account.
+2. **Track the download.** Open **Downloads** in the title bar to check speed and progress, pause, resume, cancel or retry. Downloads continue when you leave **Mods**. Close the game and return to **Mods** to finish installation. Quitting the toolbox clears the queue.
+3. **Select View local Mod** to open the installed item’s category. Appearance Mods are grouped by character. New Lua scripts start disabled under **Function Mods**. Check their source before enabling them.
+
+The **Downloaded** label is saved for each game folder and Mod version. It survives restarts and changes back to **Direct download** when a new version appears. Manual imports and cloud downloads do not count.
+
+**Local imports.** Select **Import Mod** to choose multiple files or folders. To install an Azur Promilia mod pack, close the game and drop its archive or folder onto **Mods**. The toolbox reads `modulus-pack.json` and shows extraction progress with a cancel option. Packages without a manifest are imported as regular Mods.
+
+Select your Workshop username to check download access, use access cards and redemption codes, manage invites or verify your email.
 
 ## Visual Comparisons
 
@@ -38,66 +54,43 @@ The left side shows the original game, and the right side shows DLSS5 enabled. C
 
 <p align="center"><img src="docs/images/toolbox-main.png" width="100%" alt="Azur Promilia Graphics Toolbox main interface"></p>
 
-## Frame Rate Test
+## Frame rate overlay
 
-Test system: **NVIDIA GeForce RTX 5080**, **4K resolution with all settings at maximum**, DLSS5 and Intel XeSS frame generation enabled at 2x.
+This earlier example used an RTX 5080 at 4K with maximum settings, DLSS5 and Intel XeSS 2× frame generation. The game rendered 57 FPS and displayed 114 FPS at that moment. Performance varies with the scene, hardware and settings.
 
-Gameplay typically stays around **80–100 FPS**. At the moment shown below, the game rendered 57 FPS and output **114 FPS** after frame generation.
+<p align="center"><img src="docs/images/fps-overlay.png" width="420" alt="57 FPS rendered and 114 FPS displayed"></p>
 
-<p align="center"><img src="docs/images/fps-overlay.png" width="420" alt="Frame rate overlay showing 114 FPS after frame generation and 57 FPS before"></p>
+The overlay shows frame rates, frame times and added latency. You can also record frame rates to CSV. Check or change panel and overlay shortcuts under **Hotkeys**.
 
-The built-in frame rate overlay appears in the upper-left corner. It shows frame rates before and after frame generation, a frame-time graph, and added latency. You can toggle it at any time.
+## Troubleshooting
 
-## How to Use
+**The panel will not open.**
 
-The unpacked application in this repository is the older 1.5.5 build. Use the release download above for 1.6.0. To clone the repository, install Git LFS and run `git lfs pull` after cloning.
+Enable **Panel compatibility mode** under **Hotkeys**, or choose a different shortcut.
 
-1. **Download and run** the Windows installer. For the portable ZIP, extract it and run **AzurFrameToolbox.exe**.
-2. **Locate the game.** The toolbox automatically searches for Azur Promilia and its official launcher. If it cannot find them, click “Browse…” and select AzurPromilia.exe.
-3. **Click “Install Frame Generation Components.”** Installation takes about one or two minutes, and original files are backed up automatically.
-4. **Click “Launch Game.”** The toolbox opens the official launcher. Start the game there as usual.
-5. **In game,** press **Home** to open the DLSS5 panel and **Ctrl+F10** to toggle the frame rate overlay.
+**Frame generation stops when I turn off image enhancement.**
 
-To remove the changes, open “Restore and Uninstall” and select **Restore to Pre-Install State**. The game directory is restored file by file using the installation record.
+DLSS5 frame generation depends on NR. Turn NR back on in the panel or switch to OptiScaler for independent frame generation.
 
-## Features
+**Frame generation appears to have no effect.**
 
-- **Two frame generation options you can switch between**
-  - **DLSS5:** image enhancement plus Intel XeSS frame generation at 2x. With the DLSS frame generation runtime installed on an NVIDIA GPU, 2x–6x is available.
-  - **OptiScaler, Azur Promilia edition:** XeFG frame generation from 2x to 6x, independent of DLSS5 image enhancement. The in-game panel is translated into Chinese, and changes are saved automatically.
-- **Frame rate overlay:** three styles, four corner positions, multiple sizes, and optional frame rate CSV recording.
-- **Custom hotkeys:** press the key combination you want to use.
-- **Diagnostics and feedback:** reads game logs to report whether frame generation is running and why it may not be, with one-click feedback package export.
-- **Optional blur removal:** replaces the game’s blur resources and can be reverted at any time.
-- **Safe restoration:** files are backed up before changes are written, and failures roll back automatically. In-app updates verify signatures and file hashes, and full downloads are available in the browser.
+Turn off Smooth Motion for this game in the NVIDIA App to avoid running both systems together. Check **Diagnostics** for status and conflicts.
 
-## FAQ
+**How do I restore the original files?**
 
-**The panel does not appear when I press Home.**
-Open “Panel Compatibility Mode” under “Hotkeys,” or choose a key that does not conflict with another binding.
+Close the game and select **Restore → Restore to original**. The toolbox uses the installation record to restore files.
 
-**Frame generation stops when image enhancement (NR) is disabled in game.**
-DLSS5 frame generation depends on NR. Re-enable NR in the DLSS5 panel. You can also enable “Frame Generation” in the toolbox, which enables NR at the same time and takes effect after restarting the game. To avoid this dependency, switch the frame generation source to OptiScaler.
+## Requirements and notice
 
-**Frame generation is enabled but does not seem to work.**
-Disable Smooth Motion for this game in the NVIDIA App because driver frame generation conflicts with DLSS5. The “Diagnostics and Logs” page also reports this issue.
+Use 64-bit Windows 10 or 11. An NVIDIA RTX GPU is recommended. Graphics and frame generation options depend on your GPU and installed components.
 
-**How do I restore the original game?**
-Open “Restore and Uninstall” and select “Restore to Pre-Install State.”
+This is an independent, player-made tool. Third-party plugins can cause crashes, violate game rules or put your account at risk. Back up important files before making changes.
 
-## System Requirements
+## Credits and license
 
-- 64-bit Windows 10 or 11
-- An NVIDIA RTX GPU is recommended. Testing has focused mainly on RTX 40 and 50 series.
-
-## Notice
-
-This is a third-party tool made by players and is not affiliated with the game’s official publisher. Third-party plugins may violate the game rules, cause crashes, or put your account at risk. Use them at your own discretion.
-
-## Credits and License
-
-- DLSS5 NR, a RenoDX plugin, by Lecram
+- DLSS5 NR, a RenoDX plugin by Lecram
 - [ReShade](https://reshade.me)
-- [OptiScaler](https://github.com/optiscaler/OptiScaler), licensed under GPL-3.0.
+- [OptiScaler](https://github.com/optiscaler/OptiScaler), licensed under GPL-3.0
 - Intel XeSS
-- Made by MODULUS (模序)
+- Kibo eggs by AhKiu69
+- MODULUS (模序)
