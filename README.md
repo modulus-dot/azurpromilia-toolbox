@@ -1,24 +1,27 @@
 **English** | [简体中文](README.zh-CN.md)
 
-# Azur Promilia Graphics Toolbox v1.7.5
+# Azur Promilia Graphics Toolbox v1.7.6
 
 Adjust ReShade DLSS5 and frame generation in Azur Promilia. Organize appearance Mods by character and save your favorite combinations of outfits and Lua scripts as presets.
 
-[Release notes and SHA-256](https://github.com/modulus-dot/azurpromilia-toolbox/releases/tag/v1.7.5) · [Download page](https://dl.modulus.top/releases/azur-toolbox/1.7.5/index.html) · [Quark mirror](https://pan.quark.cn/s/2c62a41c3873)
+[Release notes and SHA-256](https://github.com/modulus-dot/azurpromilia-toolbox/releases/tag/v1.7.6) · [Download page](https://dl.modulus.top/releases/azur-toolbox/1.7.6/index.html) · [Quark mirror](https://pan.quark.cn/s/2c62a41c3873)
 
 ## Download and install
 
-Choose **Core** if you only want Mods or prefer to download a quality pack later. To include the pack, choose the **Full** installer for your GPU.
+[Download v1.7.6 Core · Windows x64 · 148.9 MiB](https://github.com/modulus-dot/azurpromilia-toolbox/releases/download/v1.7.6/AzurFrameToolbox-1.7.6-Setup-x64.exe)
 
-| Windows x64 installer | Graphics card | Quality pack | Size |
-| --- | --- | --- | ---: |
-| [Core](https://github.com/modulus-dot/azurpromilia-toolbox/releases/download/v1.7.5/AzurFrameToolbox-1.7.5-Setup-x64.exe) | All GPUs | Download later | 144.8 MiB |
-| [Full RTX50](https://github.com/modulus-dot/azurpromilia-toolbox/releases/download/v1.7.5/AzurFrameToolbox-1.7.5-Full-RTX50-Setup-x64.exe) | GeForce RTX 50 series | Included | 372.0 MiB |
-| [Full RTX20-40](https://github.com/modulus-dot/azurpromilia-toolbox/releases/download/v1.7.5/AzurFrameToolbox-1.7.5-Full-RTX20-40-Setup-x64.exe) | GeForce RTX 20, 30 or 40 series, AMD or Intel | Included | 381.5 MiB |
+This release provides one core installer for all GPUs. Download an optional quality pack from **Updates**. Existing quality packs are kept.
 
-Already installed? Check for updates under **Updates**. The updater keeps your existing quality pack.
+Already installed? Check for updates under **Updates**.
 
-Run one of the `.exe` installers above. The executable in the repository root is an older build. GitHub’s **Download ZIP** and **Source code** archives do not include the current installer.
+Run the `.exe` installer above. The executable in this repository is an older build. GitHub’s automatic ZIP archives do not include the current installer.
+
+## Mod overlay and outfit switching in 1.7.6
+
+- Set your game folder, then press `Alt+W` or open **Mods → Mod overlay**, even with the game closed. Click a cover for details or toggle an outfit directly. `Esc` closes details first, then the overlay.
+- **Single select** is off by default and saved per category. The next outfit you enable turns off others in that category, including filtered items. Uncategorized Mods are unaffected.
+- Workshop details show hotkeys for the selected version. For enabled local Mods, use **Apply** in the overlay when live control is ready. Manage Lua Mods in the main window.
+- Offline changes take effect at the next launch with Mods. If prompted, press `F10` in game to reload. Change or disable the shortcut under **Hotkeys → Mod overlay**.
 
 ## First launch
 
@@ -28,7 +31,7 @@ Run one of the `.exe` installers above. The executable in the repository root is
 
 Find **Kibo eggs** and **Kibo range** under **Function Mods**. For best results, enable Kibo range before your first login of the day.
 
-## Workshop downloads and mod packs in 1.7.5
+## Workshop downloads and mod packs
 
 1. **Choose a Mod.** Open the Workshop from **Mods** and sign in or create a Modulus account. Select **Direct download** on the far right of an eligible card. Access depends on your account.
 2. **Track the download.** Open **Downloads** in the title bar to check speed and progress, pause, resume, cancel or retry. Downloads continue when you leave **Mods**. Close the game and return to **Mods** to finish installation. Quitting the toolbox clears the queue.
