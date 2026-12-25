@@ -1,14 +1,14 @@
 **English** | [简体中文](README.zh-CN.md)
 
-# Azur Promilia Graphics Toolbox v1.7.6
+# Azur Promilia Graphics Toolbox v1.7.7
 
 Adjust ReShade DLSS5 and frame generation in Azur Promilia. Organize appearance Mods by character and save your favorite combinations of outfits and Lua scripts as presets.
 
-[Release notes and SHA-256](https://github.com/modulus-dot/azurpromilia-toolbox/releases/tag/v1.7.6) · [Download page](https://dl.modulus.top/releases/azur-toolbox/1.7.6/index.html) · [Quark mirror](https://pan.quark.cn/s/2c62a41c3873)
+[Release notes and SHA-256](https://github.com/modulus-dot/azurpromilia-toolbox/releases/tag/v1.7.7) · [Download page](https://dl.modulus.top/releases/azur-toolbox/1.7.7/index.html) · [Quark mirror](https://pan.quark.cn/s/2c62a41c3873)
 
 ## Download and install
 
-[Download v1.7.6 Core · Windows x64 · 148.9 MiB](https://github.com/modulus-dot/azurpromilia-toolbox/releases/download/v1.7.6/AzurFrameToolbox-1.7.6-Setup-x64.exe)
+[Download v1.7.7 Core · Windows x64 · 149.0 MiB](https://github.com/modulus-dot/azurpromilia-toolbox/releases/download/v1.7.7/AzurFrameToolbox-1.7.7-Setup-x64.exe)
 
 This release provides one core installer for all GPUs. Download an optional quality pack from **Updates**. Existing quality packs are kept.
 
@@ -16,7 +16,11 @@ Already installed? Check for updates under **Updates**.
 
 Run the `.exe` installer above. The executable in this repository is an older build. GitHub’s automatic ZIP archives do not include the current installer.
 
-## Mod overlay and outfit switching in 1.7.6
+## Mod tags and quality packs in 1.7.7
+
+Enter tags in Mod details and press Enter to save. Separate multiple tags with commas. Edits stay on this device. If a quality pack is missing, download the pack for your GPU directly from DLSS5 & Frame Gen.
+
+## Mod overlay and outfit switching
 
 - Set your game folder, then press `Alt+W` or open **Mods → Mod overlay**, even with the game closed. Click a cover for details or toggle an outfit directly. `Esc` closes details first, then the overlay.
 - **Single select** is off by default and saved per category. The next outfit you enable turns off others in that category, including filtered items. Uncategorized Mods are unaffected.

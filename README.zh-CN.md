@@ -1,14 +1,14 @@
 [English](README.md) | **简体中文**
 
-# 蓝色星原画面工具箱 v1.7.6
+# 蓝色星原画面工具箱 v1.7.7
 
 在《蓝色星原》中调整 ReShade DLSS5 画质与插帧，按角色管理外观 Mod，用预设切换外观和 Lua 脚本。
 
-[1.7.6 更新公告与 SHA-256](https://github.com/modulus-dot/azurpromilia-toolbox/releases/tag/v1.7.6) · [下载页](https://dl.modulus.top/releases/azur-toolbox/1.7.6/index.html) · [夸克网盘](https://pan.quark.cn/s/2c62a41c3873)
+[1.7.7 更新公告与 SHA-256](https://github.com/modulus-dot/azurpromilia-toolbox/releases/tag/v1.7.7) · [下载页](https://dl.modulus.top/releases/azur-toolbox/1.7.7/index.html) · [夸克网盘](https://pan.quark.cn/s/2c62a41c3873)
 
 ## 下载安装
 
-[下载 v1.7.6 核心版 · Windows x64 · 148.9 MiB](https://github.com/modulus-dot/azurpromilia-toolbox/releases/download/v1.7.6/AzurFrameToolbox-1.7.6-Setup-x64.exe)
+[下载 v1.7.7 核心版 · Windows x64 · 149.0 MiB](https://github.com/modulus-dot/azurpromilia-toolbox/releases/download/v1.7.7/AzurFrameToolbox-1.7.7-Setup-x64.exe)
 
 本次仅提供通用核心版，不含画质包。需要画质增强时，可在「软件更新」中按显卡下载。已有画质包会保留。
 
@@ -16,7 +16,11 @@
 
 请运行上方的 `.exe` 安装包。仓库根目录的程序为旧版。GitHub 自动生成的 ZIP 压缩包无法安装新版工具箱。
 
-## 1.7.6 局内弹窗与外观切换
+## 1.7.7 Mod 标签与画质包直接下载
+
+在 Mod 详情中输入标签，按回车保存。多个标签用逗号分隔，修改只保存在本机。缺少画质包时，可直接从「DLSS5 与帧生成」页下载适合本机显卡的版本。
+
+## 局内弹窗与外观切换
 
 - 设置游戏目录后，按 `Alt+W` 或点击「Mod 管理 → 局内弹窗」，无需启动游戏。点封面看详情，点开关切换外观。`Esc` 先关闭详情，再收起弹窗。
 - 「单选」按分类记忆，默认关闭。开启后，下次启用新外观时会关闭同分类的其他外观，包括筛选隐藏的项目。未分类项目不受影响。
